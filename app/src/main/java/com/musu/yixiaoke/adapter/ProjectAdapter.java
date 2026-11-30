@@ -77,7 +77,7 @@ public class ProjectAdapter extends RecyclerView.Adapter<ProjectAdapter.ProjectV
             summaryText.setText(project.getSummary());
             metaText.setText(project.getCategory() + " · " + project.getRegion());
 
-            final String label = labelOf(project.getDifficulty());
+            final String label = difficultyLabels[project.getDifficultyIndex()];
             difficultyText.setText(itemView.getContext()
                     .getString(R.string.difficulty_format, label));
 
@@ -86,14 +86,6 @@ public class ProjectAdapter extends RecyclerView.Adapter<ProjectAdapter.ProjectV
                     listener.onProjectClick(project);
                 }
             });
-        }
-
-        private String labelOf(int difficulty) {
-            int index = difficulty - 1;
-            if (index < 0 || index >= difficultyLabels.length) {
-                index = 0;
-            }
-            return difficultyLabels[index];
         }
     }
 }

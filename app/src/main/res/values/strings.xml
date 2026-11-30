@@ -17,6 +17,9 @@
     <string name="detail_back">‹ 返回</string>
     <string name="detail_meta_format">%1$s · %2$s · 难度 %3$s</string>
     <string name="detail_section_intro">项目简介</string>
+    <string name="detail_section_history">历史渊源</string>
+    <string name="detail_section_craft">工序步骤</string>
+    <string name="detail_section_story">传承人故事</string>
     <string name="detail_pending">历史渊源、工序步骤、传承人故事将在 S5b 接入内容数据后展示。</string>
 
     <string-array name="difficulty_labels">

@@ -23,14 +23,29 @@ public class Project {
     /** 难度：1 入门 / 2 进阶 / 3 挑战 */
     private final int difficulty;
     private final String summary;
+    /** 历史渊源 */
+    private final String history;
+    /** 工序步骤 ，以 / 分隔 */
+    private final String craftSteps;
+    /** 传承人故事或口述记述 */
+    private final String inheritorStory;
 
     public Project(int id, String name, String category, String region, int difficulty, String summary) {
+        this(id, name, category, region, difficulty, summary, "", "", "");
+    }
+
+    /** 带正文的完整构造 **/
+    public Project(int id, String name, String category, String region, int difficulty, String summary,
+                   String history, String craftSteps, String inheritorStory) {
         this.id = id;
         this.name = name;
         this.category = category;
         this.region = region;
         this.difficulty = difficulty;
         this.summary = summary;
+        this.history = history;
+        this.craftSteps = craftSteps;
+        this.inheritorStory = inheritorStory;
     }
 
     public int getId(){ return id; }
@@ -57,6 +72,26 @@ public class Project {
 
     public String getSummary() {
         return summary;
+    }
+
+    public String getHistory() {
+        return history;
+    }
+
+    public String getCraftSteps() {
+        return craftSteps;
+    }
+
+    /** 工序按 / 拆成数组；空内容返回空数组，交给界面层决定是否隐藏 */
+    public String[] getCraftStepArray() {
+        if (craftSteps == null || craftSteps.trim().isEmpty()) {
+            return new String[0];
+        }
+        return craftSteps.split("/");
+    }
+
+    public String getInheritorStory() {
+        return inheritorStory;
     }
 
     /** 封面占位文字：取项目名首字，后续替换为 assets 内的图片 */

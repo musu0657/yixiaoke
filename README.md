@@ -164,3 +164,5 @@ feature/f7-mine             我的页面
 | 2026-11-11 | 首页骨架：国风暖色主题、分类筛选、卡片列表与点击事件；接入 RecyclerView；模拟器实测截图存入 `docs/screenshots/` |
 | 2026-11-28 | 详情页：`DetailActivity` 接收 `projectId` 并展示项目信息；新增 `SampleData` 作为唯一数据出口，`Project` 补 `id` 与难度下标；首页卡片点击由 Toast 改为 Intent 跳转；PR #7 合并入 main |
 | 2026-11-28 | 内容准备：非遗项目定为 9 条（民俗类新增「祭灶」）；制作非遗内容采集模板（3 个 Sheet、下拉校验、预填 27 道题）；自制祭灶封面；当日开发日志存入 `docs/devlog/2026-11-28.md` |
+| 2026-11-30 | 详情页三区块：历史渊源 / 工序步骤 / 传承人故事落地；`Project` 扩 3 个正文字段并保留 6 参构造器兼容旧数据；无内容时整块隐藏；经 `cherry-pick` 重接历史后 PR #10 合并 |
+| 2026-11-30 | 技术债与清理：删除 `ProjectAdapter.labelOf()`，统一用 `Project.getDifficultyIndex()`；清理 3 个已合并的 feature 分支；当日日志存入 `docs/devlog/2026-11-30.md` |

@@ -3,6 +3,7 @@ package com.musu.yixiaoke;
 import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
+import android.view.View;
 import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
@@ -69,6 +70,53 @@ public class DetailActivity extends AppCompatActivity {
                 project.getCategory(), project.getRegion(), difficulty));
         summary.setText(project.getSummary());
 
+        boolean hasHistory = bindSection(R.id.detail_block_history, R.id.detail_history,
+                project.getHistory());
+        boolean hasCraft = bindCraftSteps(project);
+        boolean hasStory = bindSection(R.id.detail_block_story, R.id.detail_story,
+                project.getInheritorStory());
+
+        // 三块全空才显示“内容待补充”
+        findViewById(R.id.detail_pending)
+                .setVisibility(hasHistory || hasCraft || hasStory ? View.GONE : View.VISIBLE);
+
         findViewById(R.id.detail_back).setOnClickListener(v -> finish());
+    }
+
+    /**
+     * 绑定一个“标题 + 正文”区块。
+     * 内容为空时把整块（含标题）设为 GONE，返回 false。
+     */
+    private boolean bindSection(int blockId, int textId, String content) {
+        View block = findViewById(blockId);
+        TextView body = findViewById(textId);
+        if (content == null || content.trim().isEmpty()) {
+            block.setVisibility(View.GONE);
+            return false;
+        }
+        block.setVisibility(View.VISIBLE);
+        body.setText(content);
+        return true;
+    }
+
+    /** 工序拆分渲染：每步一行，前面加“1、”，空列表时隐藏整块 */
+    private boolean bindCraftSteps(Project project) {
+        String[] steps = project.getCraftStepArray();
+        View block = findViewById(R.id.detail_block_craft);
+        TextView body = findViewById(R.id.detail_craft);
+        if (steps.length == 0) {
+            block.setVisibility(View.GONE);
+            return false;
+        }
+        StringBuilder text = new StringBuilder();
+        for (int i = 0; i < steps.length; i++) {
+            text.append(i + 1).append("、").append(steps[i].trim());
+            if (i < steps.length - 1) {
+                text.append('\n');
+            }
+        }
+        block.setVisibility(View.VISIBLE);
+        body.setText(text.toString());
+        return true;
     }
 }
